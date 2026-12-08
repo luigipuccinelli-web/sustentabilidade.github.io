@@ -1,3 +1,4 @@
+[sustentasesi-v2.html](https://github.com/user-attachments/files/36060325/sustentasesi-v2.html)
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -529,8 +530,8 @@
       position: relative;
     }
 
-    .game-card-cover.cover-qgm {
-      background: linear-gradient(145deg, #0c2d48 0%, #141211 52%, #3b1d0e 100%);
+    .game-card-cover.cover-mv {
+      background: linear-gradient(145deg, #134e4a 0%, #141211 52%, #0c4a6e 100%);
     }
 
     .game-card-cta {
@@ -879,21 +880,16 @@
     }
 
     /* ==========================================================
-       JOGO 2: QUAL GASTA MAIS? (PEGADA HÍDRICA E CARBONO)
+       JOGO 2: MEMÓRIA VERDE (JOGO DA MEMÓRIA SUSTENTÁVEL)
        ========================================================== */
-    .qgm-player-view {
-      --qgm-water-dark: #0369a1;
-      --qgm-co2-dark: #c2410c;
-      --qgm-success: #16a34a;
-      --qgm-danger: #dc2626;
-
+    .mv-player-view {
       position: relative;
       width: 100%;
       max-width: 780px;
       height: calc(100dvh - 100px);
-      max-height: 820px;
-      background: linear-gradient(180deg, #f0f9ff 0%, #f8fafc 55%, #ecfdf5 100%);
-      border-radius: 24px;
+      max-height: 850px;
+      background: linear-gradient(180deg, #ecfdf5 0%, #f0f9ff 55%, #f8fafc 100%);
+      border-radius: 26px;
       box-shadow: var(--shadow-card);
       display: none;
       flex-direction: column;
@@ -905,17 +901,17 @@
       touch-action: manipulation;
     }
 
-    .qgm-player-view.active {
+    .mv-player-view.active {
       display: flex;
       animation: cardEnter 220ms var(--ease-out-expo) both;
     }
 
-    .qgm-player-view p {
+    .mv-player-view p {
       max-width: none;
       text-align: center;
     }
 
-    .qgm-hud {
+    .mv-hud {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -923,421 +919,308 @@
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(8px);
       border-bottom: 2px solid rgba(15, 23, 42, 0.07);
-      gap: 8px;
+      gap: 6px;
       z-index: 10;
       flex-wrap: wrap;
     }
 
-    .qgm-hud-group {
+    .mv-hud-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
-    .qgm-stat-pill {
+    .mv-stat-pill {
       background: #f8fafc;
       border: 2px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 4px 12px;
+      border-radius: 13px;
+      padding: 3px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      min-width: 70px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      min-width: 64px;
     }
 
-    .qgm-stat-pill.hot-streak {
-      background: #fffbeb;
-      border-color: #f59e0b;
-      transform: scale(1.04);
-    }
-
-    .qgm-stat-label {
-      font-size: 0.62rem;
+    .mv-stat-label {
+      font-size: 0.6rem;
       text-transform: uppercase;
       font-weight: 800;
       color: #64748b;
       letter-spacing: 0.4px;
     }
 
-    .qgm-stat-val {
+    .mv-stat-val {
       font-family: 'Fredoka', sans-serif;
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       font-weight: 700;
       color: #0f172a;
+      font-variant-numeric: tabular-nums;
     }
 
-    .qgm-mode-badge {
+    .mv-diff-badge {
       font-size: 0.74rem;
       font-weight: 800;
       padding: 4px 10px;
       border-radius: 999px;
-      background: #e0f2fe;
-      color: #0369a1;
-      border: 1.5px solid #bae6fd;
+      background: #dcfce7;
+      color: #15803d;
+      border: 1.5px solid #86efac;
     }
 
-    .qgm-lives-box {
-      display: flex;
-      gap: 3px;
-      font-size: 1.05rem;
-      background: #f8fafc;
-      border: 2px solid #e2e8f0;
-      padding: 5px 9px;
-      border-radius: 13px;
+    .mv-combo-pill {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 3px 8px rgba(234, 88, 12, 0.3);
+      transform: scale(0);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .qgm-heart {
-      transition: transform 0.3s ease, opacity 0.3s ease;
+    .mv-combo-pill.active {
+      transform: scale(1);
     }
 
-    .qgm-heart.lost {
-      opacity: 0.2;
-      transform: scale(0.75);
-      filter: grayscale(100%);
-    }
-
-    .qgm-icon-btn {
+    .mv-action-btn {
       background: #f1f5f9;
       border: 2px solid #cbd5e1;
       border-radius: 12px;
-      width: 36px;
       height: 36px;
+      padding: 0 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
+      gap: 4px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #334155;
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
-    .qgm-icon-btn:hover {
+    .mv-action-btn:hover:not(:disabled) {
       background: #e2e8f0;
       transform: translateY(-1px);
     }
 
-    .qgm-question-banner {
-      margin: 10px 14px 6px;
-      padding: 10px 16px;
-      border-radius: 18px;
-      text-align: center;
-      color: #ffffff;
-      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.22);
-      transition: background 0.3s ease, box-shadow 0.3s ease;
-      flex-shrink: 0;
+    .mv-action-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
-    .qgm-question-banner.metric-agua {
-      background: linear-gradient(135deg, #0284c7, #0ea5e9);
-      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+    .mv-action-btn.peek-ready {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
     }
 
-    .qgm-question-banner.metric-co2 {
-      background: linear-gradient(135deg, #ea580c, #d97706);
-      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.25);
-    }
-
-    .qgm-question-title {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-      line-height: 1.2;
-    }
-
-    .qgm-question-sub {
-      font-size: 0.78rem;
-      font-weight: 700;
-      opacity: 0.92;
-      margin-top: 2px;
-    }
-
-    .qgm-arena {
-      position: relative;
+    .mv-board-wrapper {
       flex: 1;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      padding: 8px 14px;
-      align-items: stretch;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
       min-height: 0;
+      overflow: hidden;
     }
 
-    .qgm-item-card {
+    .mv-cards-grid {
+      display: grid;
+      width: 100%;
+      height: 100%;
+      max-width: 700px;
+      gap: 10px;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+    }
+
+    .mv-cards-grid.grid-facil {
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+    }
+
+    .mv-cards-grid.grid-medio {
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+    }
+
+    .mv-cards-grid.grid-dificil {
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+    }
+
+    .mv-memory-card {
       position: relative;
+      width: 100%;
+      height: 100%;
+      perspective: 1000px;
+      cursor: pointer;
+      border-radius: 18px;
+      outline: none;
+      transition: transform 0.42s cubic-bezier(0.34, 1.3, 0.64, 1);
+      will-change: transform;
+    }
+
+    .mv-memory-card.focused .mv-card-inner {
+      box-shadow: 0 0 0 3px #0284c7, 0 8px 18px rgba(2, 132, 199, 0.28);
+    }
+
+    .mv-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      transition: transform 0.45s cubic-bezier(0.34, 1.45, 0.64, 1);
+      transform-style: preserve-3d;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
+    }
+
+    .mv-memory-card.flipped .mv-card-inner,
+    .mv-memory-card.matched .mv-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .mv-memory-card.matched .mv-card-inner {
+      animation: mvMatchPulse 0.45s ease;
+    }
+
+    .mv-memory-card.mismatch .mv-card-inner {
+      animation: mvMismatchShake 0.4s ease;
+    }
+
+    @keyframes mvMatchPulse {
+      0% { transform: rotateY(180deg) scale(1); }
+      50% { transform: rotateY(180deg) scale(1.07); }
+      100% { transform: rotateY(180deg) scale(1); }
+    }
+
+    @keyframes mvMismatchShake {
+      0%, 100% { transform: rotateY(180deg) translateX(0); }
+      25% { transform: rotateY(180deg) translateX(-6px); }
+      75% { transform: rotateY(180deg) translateX(6px); }
+    }
+
+    .mv-card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      text-align: center;
+    }
+
+    .mv-card-back {
+      background: linear-gradient(135deg, #16a34a 0%, #0d9488 100%);
+      border: 3px solid #ffffff;
+      color: #ffffff;
+      box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.22);
+    }
+
+    .mv-memory-card:hover:not(.flipped):not(.matched) .mv-card-back {
+      filter: brightness(1.06);
+    }
+
+    .mv-back-emblem {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    .mv-card-front {
       background: #ffffff;
       border: 3px solid #cbd5e1;
-      border-radius: 22px;
-      padding: 12px 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      transform: rotateY(180deg);
       justify-content: space-between;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: 0 8px 0 #cbd5e1, 0 14px 25px rgba(15, 23, 42, 0.08);
-      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-      overflow: hidden;
+      padding: 7px 5px;
     }
 
-    .qgm-item-card:hover:not(.locked) {
-      transform: translateY(-4px);
-      border-color: #0284c7;
-      box-shadow: 0 12px 0 #7dd3fc, 0 18px 30px rgba(2, 132, 199, 0.18);
-    }
-
-    .qgm-item-card:active:not(.locked) {
-      transform: translateY(3px);
-      box-shadow: 0 4px 0 #cbd5e1;
-    }
-
-    .qgm-item-card.locked { cursor: default; }
-
-    .qgm-item-card.winner-card {
-      border-color: #16a34a;
+    .mv-memory-card.matched .mv-card-front {
       background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
-      box-shadow: 0 8px 0 #16a34a, 0 16px 30px rgba(22, 163, 74, 0.25);
+      border-color: #16a34a;
+      box-shadow: inset 0 0 0 2px rgba(22, 163, 74, 0.2);
     }
 
-    .qgm-item-card.loser-card {
-      border-color: #dc2626;
-      background: linear-gradient(180deg, #fef2f2 0%, #ffffff 100%);
-      box-shadow: 0 8px 0 #dc2626, 0 16px 30px rgba(220, 38, 38, 0.2);
-      animation: qgmCardShake 0.42s ease;
-    }
-
-    .qgm-item-card.neutral-dim { opacity: 0.86; }
-
-    @keyframes qgmCardShake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-7px); }
-      40% { transform: translateX(7px); }
-      60% { transform: translateX(-5px); }
-      80% { transform: translateX(5px); }
-    }
-
-    .qgm-card-key-hint {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      color: #64748b;
-      background: #f1f5f9;
-      border: 1.5px solid #e2e8f0;
-      padding: 2px 7px;
-      border-radius: 8px;
-    }
-
-    .qgm-card-tag {
-      font-size: 0.68rem;
+    .mv-card-category {
+      font-size: 0.56rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      padding: 3px 10px;
+      letter-spacing: 0.3px;
+      padding: 2px 6px;
       border-radius: 999px;
       background: #f1f5f9;
       color: #475569;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
-    .qgm-emoji-circle {
-      width: 82px;
-      height: 82px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #e0f2fe, #f0fdf4);
-      border: 3px solid #bae6fd;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.9rem;
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
-      margin: 4px 0;
-      transition: transform 0.25s ease;
+    .mv-memory-card.matched .mv-card-category {
+      background: #dcfce7;
+      color: #15803d;
     }
 
-    .qgm-item-card:hover:not(.locked) .qgm-emoji-circle {
-      transform: scale(1.08) rotate(-3deg);
+    .mv-card-emoji {
+      font-size: clamp(1.55rem, 4vw, 2.35rem);
+      line-height: 1.1;
+      margin: auto 0;
     }
 
-    .qgm-item-name {
+    .mv-card-title {
       font-family: 'Fredoka', sans-serif;
-      font-size: 1.2rem;
+      font-size: clamp(0.68rem, 1.65vw, 0.86rem);
       font-weight: 700;
       color: #0f172a;
-      line-height: 1.15;
+      line-height: 1.12;
     }
 
-    .qgm-item-portion {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #64748b;
-      margin-top: 2px;
-    }
-
-    .qgm-value-box {
-      width: 100%;
-      background: #f8fafc;
-      border: 2px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 8px 8px;
-      margin-top: 6px;
-    }
-
-    .qgm-value-number {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.4rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.1;
-    }
-
-    .qgm-value-number.agua-text { color: var(--qgm-water-dark); }
-    .qgm-value-number.co2-text { color: var(--qgm-co2-dark); }
-    .qgm-value-number.mystery { color: #64748b; letter-spacing: 1px; }
-
-    .qgm-value-unit {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: #475569;
-      margin-top: 2px;
-    }
-
-    .qgm-ratio-track {
-      width: 100%;
-      height: 8px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 6px;
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
-
-    .qgm-ratio-track.visible { opacity: 1; }
-
-    .qgm-ratio-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .qgm-ratio-fill.agua-bar { background: linear-gradient(90deg, #38bdf8, #0284c7); }
-    .qgm-ratio-fill.co2-bar { background: linear-gradient(90deg, #fb923c, #ea580c); }
-
-    .qgm-vs-badge {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: #0f172a;
-      color: #ffffff;
-      border: 4px solid #ffffff;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-      z-index: 8;
-      pointer-events: none;
-      transition: background-color 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .qgm-vs-badge.correct {
-      background: var(--qgm-success);
-      transform: translate(-50%, -50%) scale(1.18);
-      font-size: 1.3rem;
-    }
-
-    .qgm-vs-badge.wrong {
-      background: var(--qgm-danger);
-      transform: translate(-50%, -50%) scale(1.18);
-      font-size: 1.3rem;
-    }
-
-    .qgm-feedback-footer {
-      min-height: 88px;
+    .mv-eco-footer {
+      min-height: 68px;
       padding: 8px 14px 12px;
       background: rgba(255, 255, 255, 0.94);
-      border-top: 2px solid rgba(15, 23, 42, 0.08);
+      border-top: 2px solid rgba(15, 23, 42, 0.07);
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: center;
-      align-items: center;
-      gap: 8px;
       z-index: 10;
-      flex-shrink: 0;
     }
 
-    .qgm-hint-prompt {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: #475569;
-      text-align: center;
-    }
-
-    .qgm-fact-container {
-      display: none;
+    .mv-eco-tip-box {
       width: 100%;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .qgm-fact-container.visible { display: flex; }
-
-    .qgm-fact-text {
-      flex: 1;
-      font-size: 0.8rem;
+      background: #f0fdf4;
+      border: 1.5px solid #bbf7d0;
+      border-left: 5px solid #16a34a;
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
       font-weight: 700;
       color: #1e293b;
       line-height: 1.32;
-      text-align: left;
-      background: #f1f5f9;
-      padding: 8px 12px;
-      border-radius: 14px;
-      border-left: 4px solid #0284c7;
+      transition: transform 0.25s ease, background-color 0.25s ease;
     }
 
-    .qgm-next-btn {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, #16a34a, #0d9488);
-      color: #ffffff;
-      border: none;
-      border-radius: 14px;
-      padding: 11px 16px;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 0.96rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 4px 0 #14532d;
-      transition: transform 0.12s ease;
-      flex-shrink: 0;
+    .mv-eco-tip-box.highlight {
+      background: #dcfce7;
+      transform: scale(1.01);
     }
 
-    .qgm-next-btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 2px 0 #14532d;
-    }
-
-    .qgm-auto-progress {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      height: 4px;
-      width: 0%;
-      background: rgba(255, 255, 255, 0.75);
-    }
-
-    .qgm-overlay-screen {
+    .mv-overlay-screen {
       position: absolute;
       inset: 0;
       background: rgba(15, 23, 42, 0.78);
@@ -1350,15 +1233,15 @@
       transition: opacity 0.25s ease;
     }
 
-    .qgm-overlay-screen.hidden {
+    .mv-overlay-screen.hidden {
       opacity: 0;
       pointer-events: none;
     }
 
-    .qgm-modal-card {
+    .mv-modal-card {
       background: #ffffff;
-      border-radius: 24px;
-      padding: 22px 18px;
+      border-radius: 26px;
+      padding: 24px 20px;
       width: 100%;
       max-width: 480px;
       text-align: center;
@@ -1368,30 +1251,32 @@
       overflow-y: auto;
     }
 
-    .qgm-game-title {
+    .mv-game-title {
       font-family: 'Fredoka', sans-serif;
-      font-size: 1.95rem;
+      font-size: 2.05rem;
       font-weight: 700;
-      background: linear-gradient(135deg, #0284c7, #16a34a);
+      background: linear-gradient(135deg, #16a34a, #0284c7);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       margin-bottom: 6px;
-      line-height: 1.12;
+      line-height: 1.15;
     }
 
-    .qgm-subtitle {
+    .mv-subtitle {
       color: #475569;
-      font-size: 0.9rem;
-      margin-bottom: 14px;
+      font-size: 0.94rem;
+      margin-bottom: 16px;
       font-weight: 600;
       line-height: 1.4;
       text-align: center;
     }
 
-    .qgm-mode-section { margin-bottom: 14px; }
+    .mv-difficulty-section {
+      margin-bottom: 16px;
+    }
 
-    .qgm-section-label {
-      font-size: 0.76rem;
+    .mv-section-label {
+      font-size: 0.78rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -1399,13 +1284,13 @@
       margin-bottom: 8px;
     }
 
-    .qgm-mode-grid {
+    .mv-difficulty-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
 
-    .qgm-mode-btn {
+    .mv-diff-btn {
       background: #f8fafc;
       border: 2px solid #cbd5e1;
       border-radius: 16px;
@@ -1418,154 +1303,179 @@
       transition: all 0.15s ease;
     }
 
-    .qgm-mode-btn:hover {
+    .mv-diff-btn:hover {
       background: #f1f5f9;
       transform: translateY(-2px);
     }
 
-    .qgm-mode-btn.selected[data-qgm-mode="agua"] {
-      background: #e0f2fe;
-      border-color: #0284c7;
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.22);
-    }
-
-    .qgm-mode-btn.selected[data-qgm-mode="co2"] {
-      background: #ffedd5;
-      border-color: #ea580c;
-      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.22);
-    }
-
-    .qgm-mode-btn.selected[data-qgm-mode="misto"] {
-      background: #ecfdf5;
+    .mv-diff-btn.selected[data-mv-diff="facil"] {
+      background: #f0fdf4;
       border-color: #16a34a;
       box-shadow: 0 4px 12px rgba(22, 163, 74, 0.22);
     }
 
-    .qgm-mode-icon { font-size: 1.4rem; }
-    .qgm-mode-name { font-family: 'Fredoka', sans-serif; font-size: 0.92rem; font-weight: 700; color: #0f172a; }
-    .qgm-mode-desc { font-size: 0.68rem; font-weight: 700; color: #64748b; }
+    .mv-diff-btn.selected[data-mv-diff="medio"] {
+      background: #fefce8;
+      border-color: #ca8a04;
+      box-shadow: 0 4px 12px rgba(202, 138, 4, 0.22);
+    }
 
-    .qgm-how-to-box {
+    .mv-diff-btn.selected[data-mv-diff="dificil"] {
+      background: #fef2f2;
+      border-color: #dc2626;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.22);
+    }
+
+    .mv-diff-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .mv-diff-desc {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .mv-rules-box {
       background: #f8fafc;
       border: 1.5px solid #e2e8f0;
       border-radius: 16px;
       padding: 12px 14px;
       text-align: left;
-      font-size: 0.83rem;
+      font-size: 0.85rem;
       color: #334155;
       line-height: 1.42;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
-    .qgm-primary-btn {
-      background: linear-gradient(135deg, #0284c7, #16a34a);
+    .mv-primary-btn {
+      background: linear-gradient(135deg, #16a34a, #0d9488);
       color: #ffffff;
       border: none;
-      border-radius: 16px;
-      padding: 13px 24px;
+      border-radius: 18px;
+      padding: 14px 26px;
       font-family: 'Fredoka', sans-serif;
-      font-size: 1.15rem;
+      font-size: 1.22rem;
       font-weight: 700;
       cursor: pointer;
       width: 100%;
-      box-shadow: 0 5px 0 #0369a1, 0 12px 22px rgba(2, 132, 199, 0.3);
+      box-shadow: 0 5px 0 #14532d, 0 12px 22px rgba(22, 163, 74, 0.3);
       transition: transform 0.12s ease, filter 0.12s ease;
     }
 
-    .qgm-primary-btn:hover { filter: brightness(1.05); transform: translateY(-2px); }
-    .qgm-primary-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #0369a1; }
+    .mv-primary-btn:hover {
+      filter: brightness(1.05);
+      transform: translateY(-2px);
+    }
 
-    .qgm-secondary-btn {
+    .mv-primary-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #14532d;
+    }
+
+    .mv-secondary-btn {
       background: #f1f5f9;
       color: #334155;
       border: 2px solid #cbd5e1;
       border-radius: 16px;
-      padding: 10px 18px;
+      padding: 10px 20px;
       font-family: 'Fredoka', sans-serif;
-      font-size: 0.98rem;
+      font-size: 1.02rem;
       font-weight: 600;
       cursor: pointer;
       width: 100%;
-      margin-top: 8px;
+      margin-top: 10px;
       transition: background 0.15s ease;
     }
 
-    .qgm-secondary-btn:hover { background: #e2e8f0; }
+    .mv-secondary-btn:hover {
+      background: #e2e8f0;
+    }
 
-    .qgm-stats-summary {
+    .mv-stars-row {
+      font-size: 2.2rem;
+      margin: 6px 0 10px;
+      letter-spacing: 4px;
+    }
+
+    .mv-victory-stats {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
       margin: 14px 0;
     }
 
-    .qgm-summary-card {
+    .mv-v-stat {
       background: #f1f5f9;
       border: 2px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 12px;
+      border-radius: 15px;
+      padding: 10px 6px;
     }
 
-    .qgm-summary-val {
+    .mv-v-stat-val {
       font-family: 'Fredoka', sans-serif;
-      font-size: 1.8rem;
+      font-size: 1.45rem;
       font-weight: 700;
       color: #0f172a;
     }
 
-    .qgm-new-record-pill {
+    .mv-new-record-tag {
       display: inline-block;
       background: #fef08a;
       color: #854d0e;
       font-weight: 800;
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       padding: 3px 10px;
       border-radius: 999px;
-      margin-top: 4px;
+      margin-bottom: 6px;
       border: 1px solid #facc15;
     }
 
-    @media (max-width: 560px) {
-      .qgm-arena {
-        grid-template-columns: 1fr;
-        grid-template-rows: 1fr 1fr;
-        gap: 10px;
-        padding: 6px 12px;
+    @media (max-width: 520px) {
+      .mv-cards-grid {
+        gap: 7px;
       }
-      .qgm-item-card {
-        flex-direction: row;
-        padding: 10px 12px;
-        text-align: left;
-        gap: 10px;
+      .mv-cards-grid.grid-facil {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(4, 1fr);
       }
-      .qgm-card-tag, .qgm-card-key-hint { display: none; }
-      .qgm-emoji-circle {
-        width: 60px;
-        height: 60px;
-        font-size: 2.2rem;
-        flex-shrink: 0;
-        margin: 0;
+      .mv-cards-grid.grid-medio {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(5, 1fr);
       }
-      .qgm-item-info-col { flex: 1; min-width: 0; }
-      .qgm-item-name { font-size: 1.02rem; }
-      .qgm-value-box {
-        width: auto;
-        min-width: 108px;
-        margin-top: 0;
-        text-align: center;
-        padding: 6px 8px;
+      .mv-cards-grid.grid-dificil {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(6, 1fr);
       }
-      .qgm-value-number { font-size: 1.12rem; }
-      .qgm-vs-badge { width: 40px; height: 40px; font-size: 0.9rem; }
-      .qgm-question-title { font-size: 1rem; }
-      .qgm-fact-container { flex-direction: column; align-items: stretch; }
-      .qgm-next-btn { width: 100%; padding: 10px; }
+      .mv-card-category {
+        display: none;
+      }
+      .mv-card-front {
+        padding: 5px 3px;
+      }
+      .mv-back-emblem {
+        width: 32px;
+        height: 32px;
+        font-size: 1.15rem;
+      }
+      .mv-stat-pill {
+        min-width: 54px;
+        padding: 3px 6px;
+      }
+      .mv-stat-val {
+        font-size: 0.96rem;
+      }
+      .mv-game-title {
+        font-size: 1.75rem;
+      }
     }
 
-    
     /* ==========================================================
        ABA RELATÓRIO (ETAPA 1 — PESQUISA DE CAMPO)
        ========================================================== */
@@ -2743,21 +2653,18 @@
           <!-- JOGO 2 -->
           <button type="button" class="game-select-card" id="launchGame2Btn">
             <div class="game-card-header">
-              <span class="game-card-name">Qual Gasta Mais?</span>
+              <span class="game-card-name">Memória Verde</span>
               <span class="game-card-tag">Jogar</span>
             </div>
-            <div class="game-card-cover cover-qgm">
+            <div class="game-card-cover cover-mv">
               <svg width="220" height="130" viewBox="0 0 220 130" fill="none" aria-hidden="true">
-                <rect x="16" y="24" width="76" height="82" rx="14" fill="rgba(2,132,199,0.22)" stroke="#38bdf8" stroke-width="1.6"/>
-                <text x="54" y="58" text-anchor="middle" font-size="24">💧</text>
-                <text x="54" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#bae6fd">ÁGUA</text>
+                <rect x="28" y="20" width="66" height="88" rx="12" fill="rgba(22,163,74,0.28)" stroke="#4ade80" stroke-width="1.6"/>
+                <circle cx="61" cy="64" r="18" fill="rgba(255,255,255,0.16)"/>
+                <text x="61" y="70" text-anchor="middle" font-size="20">🌿</text>
 
-                <rect x="128" y="24" width="76" height="82" rx="14" fill="rgba(234,88,12,0.22)" stroke="#fb923c" stroke-width="1.6"/>
-                <text x="166" y="58" text-anchor="middle" font-size="24">🌫️</text>
-                <text x="166" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#fed7aa">CO₂</text>
-
-                <circle cx="110" cy="65" r="18" fill="#0f172a" stroke="#ffffff" stroke-width="2"/>
-                <text x="110" y="70" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">VS</text>
+                <rect x="126" y="20" width="66" height="88" rx="12" fill="rgba(255,255,255,0.92)" stroke="#38bdf8" stroke-width="1.6"/>
+                <text x="159" y="62" text-anchor="middle" font-size="24">☀️</text>
+                <text x="159" y="88" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">SOLAR</text>
               </svg>
               <span class="game-card-cta">Clique para jogar</span>
             </div>
@@ -2872,146 +2779,107 @@
         </div>
       </div>
 
-      <!-- JOGO 2 NATIVO: QUAL GASTA MAIS? -->
-      <div class="qgm-player-view" id="game2PlayerView">
-        <header class="qgm-hud">
-          <div class="qgm-hud-group">
-            <div class="qgm-stat-pill" id="qgm-streak-pill">
-              <span class="qgm-stat-label">Seguidos</span>
-              <span class="qgm-stat-val" id="qgm-streak-display">0</span>
+      <!-- JOGO 2 NATIVO: MEMÓRIA VERDE -->
+      <div class="mv-player-view" id="game2PlayerView">
+        <header class="mv-hud">
+          <div class="mv-hud-group">
+            <div class="mv-stat-pill">
+              <span class="mv-stat-label">Pares</span>
+              <span class="mv-stat-val" id="mv-pairs-display">0/8</span>
             </div>
-            <div class="qgm-stat-pill">
-              <span class="qgm-stat-label">Recorde</span>
-              <span class="qgm-stat-val" id="qgm-record-display">0</span>
+            <div class="mv-stat-pill">
+              <span class="mv-stat-label">Jogadas</span>
+              <span class="mv-stat-val" id="mv-moves-display">0</span>
             </div>
-            <span class="qgm-mode-badge" id="qgm-hud-mode-badge">💧 Água Virtual</span>
+            <div class="mv-stat-pill">
+              <span class="mv-stat-label">Tempo</span>
+              <span class="mv-stat-val" id="mv-time-display">00:00</span>
+            </div>
+            <span class="mv-diff-badge" id="mv-hud-diff-badge">🌱 Fácil</span>
+            <span class="mv-combo-pill" id="mv-combo-pill">Combo x2!</span>
           </div>
 
-          <div class="qgm-hud-group">
-            <div class="qgm-lives-box" id="qgm-lives-box" title="Vidas Restantes">
-              <span class="qgm-heart">❤️</span>
-              <span class="qgm-heart">❤️</span>
-              <span class="qgm-heart">❤️</span>
-            </div>
-            <button type="button" class="qgm-icon-btn" id="qgm-menu-btn" title="Voltar ao Menu">🏠</button>
-            <button type="button" class="qgm-icon-btn" id="qgm-mute-btn" title="Som Ligado/Desligado">🔊</button>
+          <div class="mv-hud-group">
+            <button type="button" class="mv-action-btn peek-ready" id="mv-peek-btn" title="Revelar cartas rapidamente (1 uso por partida)">
+              👁️ Espiar
+            </button>
+            <button type="button" class="mv-action-btn" id="mv-restart-hud-btn" title="Reiniciar Partida">🔄</button>
+            <button type="button" class="mv-action-btn" id="mv-menu-hud-btn" title="Voltar ao Menu">🏠</button>
+            <button type="button" class="mv-action-btn" id="mv-mute-btn" title="Som Ligado/Desligado">🔊</button>
           </div>
         </header>
 
-        <div class="qgm-question-banner metric-agua" id="qgm-question-banner">
-          <div class="qgm-question-title" id="qgm-question-title">💧 QUAL CONSOME MAIS ÁGUA NA FABRICAÇÃO?</div>
-          <div class="qgm-question-sub" id="qgm-question-sub">Toque no cartão do item com maior pegada hídrica</div>
+        <div class="mv-board-wrapper">
+          <div class="mv-cards-grid grid-facil" id="mv-cards-grid"></div>
         </div>
 
-        <div class="qgm-arena">
-          <div class="qgm-item-card" id="qgm-card-left">
-            <span class="qgm-card-key-hint">1 / ◀</span>
-            <span class="qgm-card-tag" id="qgm-tag-left">Item Base</span>
-            <div class="qgm-emoji-circle" id="qgm-emoji-left">👕</div>
-            <div class="qgm-item-info-col">
-              <div class="qgm-item-name" id="qgm-name-left">Camiseta de Algodão</div>
-              <div class="qgm-item-portion" id="qgm-portion-left">1 unidade (250g)</div>
-            </div>
-            <div class="qgm-value-box">
-              <div class="qgm-value-number agua-text" id="qgm-val-left">2.700</div>
-              <div class="qgm-value-unit" id="qgm-unit-left">litros de água</div>
-              <div class="qgm-ratio-track" id="qgm-track-left">
-                <div class="qgm-ratio-fill agua-bar" id="qgm-bar-left"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="qgm-vs-badge" id="qgm-vs-badge">VS</div>
-
-          <div class="qgm-item-card" id="qgm-card-right">
-            <span class="qgm-card-key-hint">2 / ▶</span>
-            <span class="qgm-card-tag" id="qgm-tag-right">Eletrônico</span>
-            <div class="qgm-emoji-circle" id="qgm-emoji-right">📱</div>
-            <div class="qgm-item-info-col">
-              <div class="qgm-item-name" id="qgm-name-right">Smartphone</div>
-              <div class="qgm-item-portion" id="qgm-portion-right">1 aparelho</div>
-            </div>
-            <div class="qgm-value-box">
-              <div class="qgm-value-number mystery" id="qgm-val-right">?</div>
-              <div class="qgm-value-unit" id="qgm-unit-right">clique para comparar</div>
-              <div class="qgm-ratio-track" id="qgm-track-right">
-                <div class="qgm-ratio-fill agua-bar" id="qgm-bar-right"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <footer class="qgm-feedback-footer">
-          <div class="qgm-hint-prompt" id="qgm-hint-prompt">
-            👆 Clique no cartão que você acha que <strong>gasta mais</strong>!
-          </div>
-
-          <div class="qgm-fact-container" id="qgm-fact-container">
-            <div class="qgm-fact-text" id="qgm-fact-text"></div>
-            <button type="button" class="qgm-next-btn" id="qgm-next-btn">
-              <span id="qgm-next-btn-label">Próximo ➔</span>
-              <div class="qgm-auto-progress" id="qgm-auto-progress"></div>
-            </button>
+        <footer class="mv-eco-footer">
+          <div class="mv-eco-tip-box" id="mv-eco-tip-box">
+            🌿 <strong>Dica:</strong> Clique em duas cartas para encontrar os pares sustentáveis e desbloquear curiosidades ecológicas!
           </div>
         </footer>
 
         <!-- Tela Inicial Jogo 2 -->
-        <div class="qgm-overlay-screen" id="qgm-start-screen">
-          <div class="qgm-modal-card">
-            <h2 class="qgm-game-title">⚖️ Qual Gasta Mais?</h2>
-            <p class="qgm-subtitle">Compare plásticos, embalagens e materiais sintéticos usando dados reais de Avaliação do Ciclo de Vida (LCA) e Water Footprint Network!</p>
+        <div class="mv-overlay-screen" id="mv-start-screen">
+          <div class="mv-modal-card">
+            <h2 class="mv-game-title">🌿 Memória Verde</h2>
+            <p class="mv-subtitle">Encontre todos os pares de ações e tecnologias sustentáveis com o menor número de jogadas!</p>
 
-            <div class="qgm-mode-section">
-              <div class="qgm-section-label">Escolha o Desafio</div>
-              <div class="qgm-mode-grid">
-                <button type="button" class="qgm-mode-btn selected" data-qgm-mode="agua">
-                  <span class="qgm-mode-icon">💧</span>
-                  <span class="qgm-mode-name">Água Virtual</span>
-                  <span class="qgm-mode-desc">Litros na produção</span>
+            <div class="mv-difficulty-section">
+              <div class="mv-section-label">Escolha o Tamanho do Tabuleiro</div>
+              <div class="mv-difficulty-grid">
+                <button type="button" class="mv-diff-btn selected" data-mv-diff="facil">
+                  <span class="mv-diff-name">🌱 Fácil</span>
+                  <span class="mv-diff-desc">16 cartas (8 pares)</span>
                 </button>
-                <button type="button" class="qgm-mode-btn" data-qgm-mode="co2">
-                  <span class="qgm-mode-icon">🌫️</span>
-                  <span class="qgm-mode-name">Pegada CO₂</span>
-                  <span class="qgm-mode-desc">Gases emitidos</span>
+                <button type="button" class="mv-diff-btn" data-mv-diff="medio">
+                  <span class="mv-diff-name">⚡ Médio</span>
+                  <span class="mv-diff-desc">20 cartas (10 pares)</span>
                 </button>
-                <button type="button" class="qgm-mode-btn" data-qgm-mode="misto">
-                  <span class="qgm-mode-icon">🎲</span>
-                  <span class="qgm-mode-name">Misto</span>
-                  <span class="qgm-mode-desc">Água e CO₂</span>
+                <button type="button" class="mv-diff-btn" data-mv-diff="dificil">
+                  <span class="mv-diff-name">🔥 Difícil</span>
+                  <span class="mv-diff-desc">24 cartas (12 pares)</span>
                 </button>
               </div>
             </div>
 
-            <div class="qgm-how-to-box">
-              <div>👈 <strong>Compare dois itens:</strong> O item da esquerda mostra seu consumo real e o da direita está oculto (<b>?</b>).</div>
-              <div>🎯 <strong>Clique no maior:</strong> Escolha qual dos dois consome mais água ou emite mais CO₂ na fabricação.</div>
-              <div>📚 <strong>Dados Reais:</strong> Valores baseados em estudos científicos (WFN, UK Environment Agency, Carbonfact PEF e relatórios LCA).</div>
+            <div class="mv-rules-box">
+              <div>🔀 <strong>Embaralhamento Real:</strong> Antes de virar, as cartas são embaralhadas no tabuleiro a cada nova partida.</div>
+              <div>👀 <strong>Memorização Rápida:</strong> Em seguida, todas as cartas são exibidas por 1,5 segundo para ajudar você a começar!</div>
+              <div>🔥 <strong>Sequência de Acertos:</strong> Acertar pares seguidos ativa o multiplicador de combo e rende mais pontos.</div>
+              <div>👁️ <strong>Botão Espiar:</strong> Você tem 1 chance por partida para revelar o tabuleiro novamente se precisar.</div>
             </div>
 
-            <button type="button" class="qgm-primary-btn" id="qgm-start-btn">▶ Começar Desafio</button>
+            <button type="button" class="mv-primary-btn" id="mv-start-btn">▶ Iniciar Jogo da Memória</button>
           </div>
         </div>
 
-        <!-- Tela Fim de Jogo 2 -->
-        <div class="qgm-overlay-screen hidden" id="qgm-gameover-screen">
-          <div class="qgm-modal-card">
-            <h2 class="qgm-game-title" style="font-size: 1.85rem;">Fim de Partida! 🌍</h2>
-            <p class="qgm-subtitle" id="qgm-gameover-msg">Você descobriu vários impactos ocultos do dia a dia!</p>
+        <!-- Tela de Vitória Jogo 2 -->
+        <div class="mv-overlay-screen hidden" id="mv-victory-screen">
+          <div class="mv-modal-card">
+            <h2 class="mv-game-title" style="font-size: 1.95rem;">Parabéns! 🌍✨</h2>
+            <p class="mv-subtitle">Você completou todos os pares sustentáveis!</p>
 
-            <div class="qgm-stats-summary">
-              <div class="qgm-summary-card">
-                <div class="qgm-stat-label">Melhor Sequência</div>
-                <div class="qgm-summary-val" id="qgm-final-best-streak">0</div>
-                <div id="qgm-new-record-pill" class="qgm-new-record-pill" style="display: none;">🏆 Novo Recorde!</div>
+            <div class="mv-stars-row" id="mv-victory-stars">⭐⭐⭐</div>
+            <div id="mv-new-record-tag" class="mv-new-record-tag" style="display: none;">🏆 Novo Recorde de Eficiência!</div>
+
+            <div class="mv-victory-stats">
+              <div class="mv-v-stat">
+                <div class="mv-stat-label">Jogadas</div>
+                <div class="mv-v-stat-val" id="mv-final-moves">0</div>
               </div>
-              <div class="qgm-summary-card">
-                <div class="qgm-stat-label">Total de Acertos</div>
-                <div class="qgm-summary-val" id="qgm-final-total-hits">0</div>
+              <div class="mv-v-stat">
+                <div class="mv-stat-label">Tempo</div>
+                <div class="mv-v-stat-val" id="mv-final-time">00:00</div>
+              </div>
+              <div class="mv-v-stat">
+                <div class="mv-stat-label">Recorde</div>
+                <div class="mv-v-stat-val" id="mv-final-record">--</div>
               </div>
             </div>
 
-            <button type="button" class="qgm-primary-btn" id="qgm-restart-btn">🔄 Jogar Novamente</button>
-            <button type="button" class="qgm-secondary-btn" id="qgm-change-mode-btn">⚙️ Trocar Categoria</button>
+            <button type="button" class="mv-primary-btn" id="mv-play-again-btn">🔄 Jogar Novamente</button>
+            <button type="button" class="mv-secondary-btn" id="mv-change-diff-btn">⚙️ Mudar Dificuldade</button>
           </div>
         </div>
       </div>
@@ -3459,7 +3327,7 @@
         if (gamesOverlay.classList.contains('open')) {
           activeGameId = null;
           gameState = 'menu';
-          qgmClearTimers();
+          mvStopSession();
           gamesOverlay.classList.remove('open');
         }
         reportOverlay.classList.add('open');
@@ -3507,7 +3375,7 @@
         }
         activeGameId = null;
         gameState = 'menu';
-        qgmClearTimers();
+        mvStopSession();
         clearTimeout(tipTimer);
         const tipEl = document.getElementById('g-tip');
         if (tipEl) tipEl.classList.remove('visible');
@@ -3523,7 +3391,7 @@
       function launchGame1() {
         activeGameId = 'game1';
         gameState = 'menu';
-        qgmClearTimers();
+        mvStopSession();
         gamesOverlayTitle.textContent = 'SEPARAÇÃO RÁPIDA';
         backFromGamesBtn.textContent = '← Jogos';
         gamesHub.style.display = 'none';
@@ -3538,15 +3406,15 @@
       function launchGame2() {
         activeGameId = 'game2';
         gameState = 'menu';
-        qgmClearTimers();
-        gamesOverlayTitle.textContent = 'QUAL GASTA MAIS?';
+        mvStopSession();
+        gamesOverlayTitle.textContent = 'MEMÓRIA VERDE';
         backFromGamesBtn.textContent = '← Jogos';
         gamesHub.style.display = 'none';
         gamePlayerView.classList.remove('active');
         game2PlayerView.classList.add('active');
-        qgmReturnToMenu();
-        qgmSelectMode(qgmState.mode, true);
-        qgmUpdateHUD();
+        mvReturnToMenu();
+        mvSelectDifficulty(mvState.difficulty, true);
+        mvUpdateHUD();
       }
 
       function handleGamesBack() {
@@ -3554,7 +3422,7 @@
           openGamesHub();
         } else {
           gameState = 'menu';
-          qgmClearTimers();
+          mvStopSession();
           gamesOverlay.classList.remove('open');
           syncBodyScrollLock();
         }
@@ -3889,450 +3757,412 @@
       gWrap.addEventListener('touchstart', e => { if (e.touches[0]) moveBinPointer(e.touches[0].clientX); }, { passive: true });
 
       // ==========================================
-      // 3. MOTOR DO JOGO 2: QUAL GASTA MAIS?
+      // 3. MOTOR DO JOGO 2: MEMÓRIA VERDE
       // ==========================================
-      const QGM_ITEMS_DB = [
-        { id: 'canudo_pp', category: 'Plástico Descartável', name: 'Canudo Plástico (PP)', portion: '1 unidade (0,5g)', icon: '🥤', water: 0.1, co2: 0.0015, fact: 'Emite ~1,5g de CO₂ e usa ~0,1L de água (Fonte: Journal of Cleaner Production LCA), mas leva séculos para se degradar no oceano.' },
-        { id: 'copo_pp', category: 'Plástico Descartável', name: 'Copo Plástico Descartável', portion: '1 copo PP (200 ml)', icon: '🥛', water: 0.5, co2: 0.016, fact: 'Um único copo descartável emite 16g de CO₂ na produção (Fonte: Zero Waste Scotland LCA).' },
-        { id: 'sacola_pead', category: 'Embalagem Plástica', name: 'Sacola Plástica Comum', portion: '1 sacola PEAD (~8g)', icon: '🛍️', water: 1.5, co2: 0.033, fact: 'Emite 33g de CO₂ na fabricação (Fonte: UK Environment Agency LCA) — valor baixo por unidade, mas gera alto impacto pelo descarte único.' },
-        { id: 'marmita_isopor', category: 'Plástico EPS', name: 'Marmita de Isopor (EPS)', portion: '1 embalagem (~9g)', icon: '🥡', water: 7, co2: 0.051, fact: 'Uma embalagem descartável de poliestireno expandido (isopor) emite 51g de CO₂ (Fonte: Zero Waste Scotland LCA).' },
-        { id: 'garrafa_pet_500', category: 'Embalagem Plástica', name: 'Garrafa PET de Água', portion: '1 garrafa (500 ml)', icon: '🧴', water: 3, co2: 0.083, fact: 'Fabricar uma garrafa PET de 500 ml consome cerca de 3 litros de água (6x o volume envasado) e 83g de CO₂ (Fonte: Gleick & Cooley / WFN).' },
-        { id: 'sacola_papel', category: 'Embalagem Alternativa', name: 'Sacola de Papel Kraft', portion: '1 sacola média (~55g)', icon: '👜', water: 28, co2: 0.10, fact: 'Por ser mais pesada, precisa ser reutilizada pelo menos 3 vezes para empatar no clima com 1 sacola plástica comum (Fonte: UK Environment Agency LCA).' },
-        { id: 'pote_pp_reutilizavel', category: 'Plástico Durável', name: 'Pote Plástico Reutilizável', portion: '1 pote PP (~45g)', icon: '🍱', water: 8, co2: 0.151, fact: 'Emite 151g de CO₂ na fabricação, mas já compensa o impacto climático após apenas 4 usos no lugar do isopor (Fonte: Zero Waste Scotland LCA).' },
-        { id: 'escova_bambu', category: 'Higiene / Alternativa', name: 'Escova de Dentes de Bambu', portion: '1 unidade (~15g)', icon: '🪥', water: 12, co2: 0.15, fact: 'Emite 0,15 kg de CO₂ — cerca de 10 vezes menos carbono que uma escova plástica convencional (Fonte: UCL Eastman Dental Institute LCA).' },
-        { id: 'ecobag_pp', category: 'Plástico Reutilizável', name: 'Ecobag de Polipropileno', portion: '1 sacola TNT/PP (~110g)', icon: '♻️', water: 20, co2: 0.36, fact: 'Precisa ser reutilizada apenas 11 vezes para compensar suas emissões frente a sacolas plásticas descartáveis (Fonte: UK Environment Agency LCA).' },
-        { id: 'frasco_shampoo_pead', category: 'Embalagem Plástica', name: 'Frasco Plástico de Shampoo', portion: '1 frasco PEAD (500 ml)', icon: '🧴', water: 95, co2: 1.25, fact: 'A produção do frasco rígido de polietileno de alta densidade (PEAD) e seu envase geram 1,25 kg de CO₂ (Fonte: CarbonBright LCA).' },
-        { id: 'escova_plastica', category: 'Plástico de Higiene', name: 'Escova de Dentes Plástica', portion: '1 unidade (PP + Náilon)', icon: '🪥', water: 25, co2: 1.50, fact: 'Combina cabo de polipropileno e cerdas de náilon derivados do petróleo, emitindo 1,50 kg de CO₂ no ciclo de vida (Fonte: UCL Dental LCA).' },
-        { id: 'resina_pe_1kg', category: 'Matéria-Prima Plástica', name: '1 kg de Plástico Polietileno', portion: '1 kg de resina PE virgem', icon: '🧪', water: 182, co2: 4.10, fact: 'Produzir 1 kg de plástico polietileno consome em média 182 litros de água e emite 4,1 kg de CO₂ (Fonte: Water Footprint Network / Carbonfact PEF).' },
-        { id: 'ecobag_algodao', category: 'Têxtil Alternativo', name: 'Ecobag de Algodão', portion: '1 sacola (~180g)', icon: '👜', water: 1800, co2: 4.32, fact: 'Devido à irrigação e cultivo do algodão, precisa ser usada 131 vezes para empatar no clima com sacolas plásticas (Fonte: UK Environment Agency LCA).' },
-        { id: 'camiseta_algodao', category: 'Fibra Natural', name: 'Camiseta de Algodão', portion: '1 peça (~250g)', icon: '👕', water: 2700, co2: 4.30, fact: 'Consome 2.700 litros de água na irrigação do algodão, mas emite menos CO₂ que uma camiseta sintética (Fonte: Mekonnen & Hoekstra / WFN).' },
-        { id: 'camiseta_poliester', category: 'Plástico Têxtil (PET)', name: 'Camiseta de Poliéster', portion: '1 peça sintética (~250g)', icon: '🎽', water: 625, co2: 5.50, fact: 'Feita de plástico PET: usa 4x menos água que o algodão, mas emite 5,5 kg de CO₂ e libera microplásticos nas lavagens (Fonte: SELVANE / Mistra LCA).' },
-        { id: 'resina_ps_1kg', category: 'Matéria-Prima Plástica', name: '1 kg de Poliestireno (Isopor)', portion: '1 kg de resina PS virgem', icon: '🧊', water: 800, co2: 5.80, fact: 'O poliestireno virgem emite 5,8 kg de CO₂ e consome 800 litros de água por kg produzido (Fonte: Carbonfact EU PEF).' },
-        { id: 'resina_rpet_1kg', category: 'Plástico Reciclado', name: '1 kg de Plástico PET Reciclado', portion: '1 kg de resina rPET', icon: '♻️', water: 2400, co2: 4.30, fact: 'Reciclar PET reduz em 34% as emissões de carbono em comparação com a fabricação de PET virgem (Fonte: Carbonfact EU PEF).' },
-        { id: 'resina_pet_1kg', category: 'Matéria-Prima Plástica', name: '1 kg de Plástico PET Virgem', portion: '1 kg de resina PET', icon: '🛢️', water: 2500, co2: 6.50, fact: 'A polimerização petroquímica do PET virgem emite 6,5 kg de CO₂ e demanda 2.500 litros de água por kg (Fonte: Carbonfact EU PEF).' },
-        { id: 'tenis_sintetico', category: 'Calçado Sintético', name: 'Par de Tênis Esportivo', portion: '1 par (EVA + Poliéster)', icon: '👟', water: 8500, co2: 14.00, fact: 'Espumas plásticas de EVA, borracha sintética e cabedal de poliéster geram 14 kg de CO₂ por par (Fonte: MIT Materials Systems Lab LCA).' },
-        { id: 'mochila_nailon', category: 'Plástico Têxtil (PA)', name: 'Mochila de Náilon (Poliamida)', portion: '1 unidade (~500g)', icon: '🎒', water: 7600, co2: 16.00, fact: 'A poliamida (náilon) tem uma das maiores pegadas entre os plásticos: ~32 kg CO₂e/kg de resina virgem (Fonte: Carbonfact EU PEF).' },
-        { id: 'calca_jeans', category: 'Vestuário Misto', name: 'Calça Jeans', portion: '1 peça (Algodão + Elastano)', icon: '👖', water: 8000, co2: 16.00, fact: 'Consome cerca de 8.000 litros de água no cultivo e tingimento e emite 16 kg de CO₂ (Fonte: Water Footprint Network / Levi Strauss LCA).' },
-        { id: 'smartphone', category: 'Eletrônico', name: 'Smartphone', portion: '1 aparelho', icon: '📱', water: 12760, co2: 55.00, fact: 'Emite 55 kg de CO₂ no ciclo de vida e demanda 12.760 litros de água na mineração e microchips (Fonte: Apple Environmental Report / WFN).' },
-        { id: 'tablet', category: 'Eletrônico', name: 'Tablet (10 polegadas)', portion: '1 aparelho', icon: '📟', water: 18500, co2: 119.00, fact: 'Telas maiores, baterias de lítio e polímeros de engenharia elevam a pegada para 119 kg de CO₂ (Fonte: Apple Product Environmental Report).' },
-        { id: 'notebook', category: 'Eletrônico', name: 'Notebook / Laptop', portion: '1 aparelho (16 pol.)', icon: '💻', water: 38000, co2: 394.00, fact: 'Semicondutores, carcaça e componentes plásticos somam 394 kg de CO₂ — manter o aparelho por mais anos dilui esse impacto (Fonte: Apple PER).' },
-        { id: 'carro', category: 'Transporte', name: 'Carro de Passeio', portion: '1 automóvel (~15% plásticos)', icon: '🚗', water: 148000, co2: 6500.00, fact: 'Um carro moderno leva cerca de 150 a 200 kg de plásticos além de aço e alumínio, somando 6.500 kg de CO₂ e 148 mil litros de água na fabricação (Fonte: EEA / WFN).' }
+      const MV_CARDS_POOL = [
+        { id: 'energia_solar', category: 'Energia Limpa', title: 'Energia Solar', icon: '☀️', tip: 'Painéis fotovoltaicos transformam a luz do sol em eletricidade renovável sem emitir gases de efeito estufa.' },
+        { id: 'energia_eolica', category: 'Energia Limpa', title: 'Energia Eólica', icon: '🌬️', tip: 'Turbinas eólicas aproveitam a força dos ventos para gerar energia limpa com baixíssimo impacto ambiental.' },
+        { id: 'coleta_seletiva', category: 'Reciclagem', title: 'Coleta Seletiva', icon: '♻️', tip: 'Separar papel, plástico, metal e vidro evita que materiais recicláveis acabem em aterros sanitários.' },
+        { id: 'compostagem', category: 'Orgânicos', title: 'Compostagem', icon: '🌱', tip: 'Transformar cascas e restos de alimentos em adubo reduz a emissão de metano nos lixões e nutre o solo.' },
+        { id: 'reuso_agua', category: 'Água', title: 'Água da Chuva', icon: '🌧️', tip: 'Captar água da chuva para regar jardins e lavar calçadas economiza milhares de litros de água potável.' },
+        { id: 'mobilidade_bike', category: 'Mobilidade', title: 'Bicicleta', icon: '🚲', tip: 'Pedalar em trajetos curtos elimina emissões de CO₂, melhora a saúde e reduz congestionamentos.' },
+        { id: 'reflorestamento', category: 'Biodiversidade', title: 'Reflorestamento', icon: '🌳', tip: 'Plantar árvores nativas recupera nascentes, protege a fauna e sequestra carbono da atmosfera.' },
+        { id: 'ecobag', category: 'Consumo', title: 'Sacola Retornável', icon: '🛍️', tip: 'Reutilizar ecobags nas compras evita o descarte de centenas de sacolas plásticas de uso único por ano.' },
+        { id: 'garrafa_reutilizavel', category: 'Plástico Zero', title: 'Garrafa Durável', icon: '🍶', tip: 'Usar uma garrafa reutilizável substitui dezenas de garrafas PET descartáveis todos os meses.' },
+        { id: 'transporte_coletivo', category: 'Mobilidade', title: 'Transporte Público', icon: '🚌', tip: 'Um único ônibus cheio pode retirar dezenas de carros das ruas, reduzindo poluição e gasto de combustível.' },
+        { id: 'carro_eletrico', category: 'Tecnologia', title: 'Veículo Elétrico', icon: '🔋', tip: 'Quando abastecidos por fontes renováveis, veículos elétricos reduzem drasticamente as emissões urbanas.' },
+        { id: 'lampada_led', category: 'Eficiência', title: 'Lâmpada LED', icon: '💡', tip: 'Lâmpadas LED consomem até 80% menos energia elétrica e duram até 25 vezes mais que lâmpadas comuns.' },
+        { id: 'horta_urbana', category: 'Alimentação', title: 'Horta Urbana', icon: '🥬', tip: 'Cultivar alimentos localmente reduz emissões de transporte e aproxima as pessoas da natureza.' },
+        { id: 'economia_circular', category: 'Consumo', title: 'Reutilizar', icon: '🔁', tip: 'Consertar, doar e reaproveitar objetos prolonga a vida útil dos materiais e evita novos resíduos.' }
       ];
 
-      const QGM_MODES = {
-        agua: { id: 'agua', badge: '💧 Água Virtual' },
-        co2: { id: 'co2', badge: '🌫️ Pegada CO₂' },
-        misto: { id: 'misto', badge: '🎲 Misto (Água & CO₂)' }
+      const MV_DIFFICULTIES = {
+        facil: { id: 'facil', badge: '🌱 Fácil', pairsCount: 8, gridClass: 'grid-facil', idealMoves: 13 },
+        medio: { id: 'medio', badge: '⚡ Médio', pairsCount: 10, gridClass: 'grid-medio', idealMoves: 17 },
+        dificil: { id: 'dificil', badge: '🔥 Difícil', pairsCount: 12, gridClass: 'grid-dificil', idealMoves: 21 }
       };
 
-      const QGM_STORAGE_KEY = 'qual_gasta_mais_records_v1';
-      let qgmRecords = { agua: 0, co2: 0, misto: 0 };
+      const MV_STORAGE_KEY = 'memoria_verde_best_moves_v2';
+      let mvBestMoves = { facil: null, medio: null, dificil: null };
       try {
-        const raw = localStorage.getItem(QGM_STORAGE_KEY);
-        if (raw) qgmRecords = { ...qgmRecords, ...JSON.parse(raw) };
+        const raw = localStorage.getItem(MV_STORAGE_KEY);
+        if (raw) mvBestMoves = { ...mvBestMoves, ...JSON.parse(raw) };
       } catch (e) {}
 
-      function qgmSaveRecords() {
-        try { localStorage.setItem(QGM_STORAGE_KEY, JSON.stringify(qgmRecords)); } catch (e) {}
+      function mvSaveBestMoves() {
+        try { localStorage.setItem(MV_STORAGE_KEY, JSON.stringify(mvBestMoves)); } catch (e) {}
       }
 
-      const qgmState = {
-        mode: 'agua',
-        activeMetric: 'agua',
-        streak: 0,
-        bestSessionStreak: 0,
-        totalHits: 0,
-        lives: 3,
-        maxLives: 3,
-        leftItem: null,
-        rightItem: null,
-        usedIds: [],
-        revealed: false,
-        autoNextTimer: null,
-        autoProgressRaf: null
+      const mvState = {
+        difficulty: 'facil',
+        deck: [],
+        flippedIndices: [],
+        matchedIds: new Set(),
+        moves: 0,
+        combo: 0,
+        secondsElapsed: 0,
+        timerInterval: null,
+        boardLocked: false,
+        peekUsed: false,
+        focusedIndex: 0,
+        sessionId: 0
       };
 
-      function qgmPlayCorrect(streak) {
-        const base = 523.25 + Math.min(streak, 10) * 32;
-        beep(base, 'triangle', 0.14, base * 1.25);
-        setTimeout(() => beep(base * 1.5, 'triangle', 0.18), 95);
-      }
-
-      function qgmPlayWrong() {
-        beep(210, 'sawtooth', 0.24, 125);
-      }
-
-      function qgmPlayGameOver() {
-        beep(310, 'triangle', 0.2, 240);
-        setTimeout(() => beep(220, 'triangle', 0.3, 140), 170);
-      }
-
-      function qgmFormatMetricValue(val, metric) {
-        if (metric === 'agua') {
-          if (val < 1) return val.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-          return val.toLocaleString('pt-BR', { maximumFractionDigits: 0 });
-        }
-        if (val < 0.01) return val.toLocaleString('pt-BR', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
-        if (val < 1) return val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 3 });
-        if (val < 10) return val.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 2 });
-        return val.toLocaleString('pt-BR', { maximumFractionDigits: 0 });
-      }
-
-      function qgmGetMetricUnitLabel(metric) {
-        return metric === 'agua' ? 'litros de água' : 'kg de CO₂ emitido';
-      }
-
-      function qgmGetRawValue(item, metric) {
-        return metric === 'agua' ? item.water : item.co2;
-      }
-
-      function qgmSelectMode(modeId, silent) {
-        if (!QGM_MODES[modeId]) return;
-        qgmState.mode = modeId;
-        document.querySelectorAll('.qgm-mode-btn').forEach(btn => {
-          btn.classList.toggle('selected', btn.dataset.qgmMode === modeId);
-        });
-        document.getElementById('qgm-hud-mode-badge').textContent = QGM_MODES[modeId].badge;
-        document.getElementById('qgm-record-display').textContent = qgmRecords[modeId] || 0;
-        if (!silent) beep(460, 'sine', 0.08, 600);
-      }
-
-      function qgmPickDistinctItem(referenceItem, metric) {
-        if (!referenceItem) {
-          const sorted = [...QGM_ITEMS_DB].sort((a, b) => qgmGetRawValue(a, metric) - qgmGetRawValue(b, metric));
-          const midPool = sorted.slice(4, sorted.length - 4);
-          const first = midPool[Math.floor(Math.random() * midPool.length)];
-          qgmState.usedIds.push(first.id);
-          return first;
-        }
-
-        const refVal = qgmGetRawValue(referenceItem, metric);
-        const tightMaxRatio = qgmState.streak >= 6 ? 2.15 : qgmState.streak >= 3 ? 2.85 : 3.6;
-
-        const getRatio = (item) => {
-          const v = qgmGetRawValue(item, metric);
-          return Math.max(v, refVal) / Math.max(0.001, Math.min(v, refVal));
-        };
-
-        const basePool = QGM_ITEMS_DB.filter(item => {
-          if (item.id === referenceItem.id) return false;
-          return getRatio(item) >= 1.12;
-        });
-
-        let unusedPool = basePool.filter(item => !qgmState.usedIds.includes(item.id));
-        if (unusedPool.length === 0) {
-          qgmState.usedIds = [referenceItem.id];
-          unusedPool = basePool;
-        }
-
-        let candidates = unusedPool.filter(item => getRatio(item) <= tightMaxRatio);
-        if (candidates.length === 0) candidates = unusedPool.filter(item => getRatio(item) <= 6.5);
-        if (candidates.length === 0) candidates = unusedPool;
-
-        const weights = candidates.map(item => 1 / Math.pow(getRatio(item), 1.45));
-        const totalWeight = weights.reduce((acc, w) => acc + w, 0);
-        let roll = Math.random() * totalWeight;
-        let chosen = candidates[candidates.length - 1];
-
-        for (let i = 0; i < candidates.length; i++) {
-          roll -= weights[i];
-          if (roll <= 0) {
-            chosen = candidates[i];
-            break;
-          }
-        }
-
-        qgmState.usedIds.push(chosen.id);
-        return chosen;
-      }
-
-      function qgmClearTimers() {
-        clearTimeout(qgmState.autoNextTimer);
-        cancelAnimationFrame(qgmState.autoProgressRaf);
-      }
-
-      function qgmStartGame() {
-        qgmClearTimers();
-        qgmState.streak = 0;
-        qgmState.bestSessionStreak = 0;
-        qgmState.totalHits = 0;
-        qgmState.lives = qgmState.maxLives;
-        qgmState.usedIds = [];
-        qgmState.revealed = false;
-
-        qgmState.activeMetric = qgmState.mode === 'misto' ? 'agua' : qgmState.mode;
-        qgmState.leftItem = qgmPickDistinctItem(null, qgmState.activeMetric);
-        qgmState.rightItem = qgmPickDistinctItem(qgmState.leftItem, qgmState.activeMetric);
-
-        document.getElementById('qgm-start-screen').classList.add('hidden');
-        document.getElementById('qgm-gameover-screen').classList.add('hidden');
-
-        qgmUpdateHUD();
-        qgmRenderRound();
-      }
-
-      function qgmRenderRound() {
-        qgmClearTimers();
-        qgmState.revealed = false;
-
-        const metric = qgmState.activeMetric;
-        const banner = document.getElementById('qgm-question-banner');
-        const qTitle = document.getElementById('qgm-question-title');
-        const qSub = document.getElementById('qgm-question-sub');
-
-        banner.className = 'qgm-question-banner metric-' + metric;
-        if (metric === 'agua') {
-          qTitle.textContent = '💧 QUAL CONSOME MAIS ÁGUA NA FABRICAÇÃO?';
-          qSub.textContent = 'Toque no cartão do item com maior pegada hídrica';
-        } else {
-          qTitle.textContent = '🌫️ QUAL EMITE MAIS CO₂ NA FABRICAÇÃO?';
-          qSub.textContent = 'Toque no cartão do item com maior pegada de carbono';
-        }
-
-        const leftCard = document.getElementById('qgm-card-left');
-        const rightCard = document.getElementById('qgm-card-right');
-        leftCard.className = 'qgm-item-card';
-        rightCard.className = 'qgm-item-card';
-
-        const vsBadge = document.getElementById('qgm-vs-badge');
-        vsBadge.className = 'qgm-vs-badge';
-        vsBadge.textContent = 'VS';
-
-        document.getElementById('qgm-tag-left').textContent = qgmState.leftItem.category || 'Item Base';
-        document.getElementById('qgm-emoji-left').textContent = qgmState.leftItem.icon;
-        document.getElementById('qgm-name-left').textContent = qgmState.leftItem.name;
-        document.getElementById('qgm-portion-left').textContent = qgmState.leftItem.portion;
-
-        const valLeftEl = document.getElementById('qgm-val-left');
-        valLeftEl.className = 'qgm-value-number ' + metric + '-text';
-        valLeftEl.textContent = qgmFormatMetricValue(qgmGetRawValue(qgmState.leftItem, metric), metric);
-        document.getElementById('qgm-unit-left').textContent = qgmGetMetricUnitLabel(metric);
-
-        document.getElementById('qgm-tag-right').textContent = qgmState.rightItem.category || 'Desafiante';
-        document.getElementById('qgm-emoji-right').textContent = qgmState.rightItem.icon;
-        document.getElementById('qgm-name-right').textContent = qgmState.rightItem.name;
-        document.getElementById('qgm-portion-right').textContent = qgmState.rightItem.portion;
-
-        const valRightEl = document.getElementById('qgm-val-right');
-        valRightEl.className = 'qgm-value-number mystery';
-        valRightEl.textContent = '?';
-        document.getElementById('qgm-unit-right').textContent = 'clique se gasta mais';
-
-        const trackLeft = document.getElementById('qgm-track-left');
-        const trackRight = document.getElementById('qgm-track-right');
-        const barLeft = document.getElementById('qgm-bar-left');
-        const barRight = document.getElementById('qgm-bar-right');
-        trackLeft.classList.remove('visible');
-        trackRight.classList.remove('visible');
-        barLeft.className = 'qgm-ratio-fill ' + metric + '-bar';
-        barRight.className = 'qgm-ratio-fill ' + metric + '-bar';
-        barLeft.style.width = '0%';
-        barRight.style.width = '0%';
-
-        document.getElementById('qgm-hint-prompt').style.display = 'block';
-        document.getElementById('qgm-fact-container').classList.remove('visible');
-        document.getElementById('qgm-auto-progress').style.width = '0%';
-      }
-
-      function qgmChooseSide(side) {
-        if (qgmState.revealed) return;
-        qgmState.revealed = true;
-
-        const metric = qgmState.activeMetric;
-        const leftVal = qgmGetRawValue(qgmState.leftItem, metric);
-        const rightVal = qgmGetRawValue(qgmState.rightItem, metric);
-
-        const actualBigger = rightVal > leftVal ? 'right' : 'left';
-        const isCorrect = side === actualBigger;
-
-        const leftCard = document.getElementById('qgm-card-left');
-        const rightCard = document.getElementById('qgm-card-right');
-        leftCard.classList.add('locked');
-        rightCard.classList.add('locked');
-
-        const valRightEl = document.getElementById('qgm-val-right');
-        valRightEl.className = 'qgm-value-number ' + metric + '-text';
-        document.getElementById('qgm-unit-right').textContent = qgmGetMetricUnitLabel(metric);
-        qgmAnimateNumber(valRightEl, 0, rightVal, 420, metric);
-
-        const maxVal = Math.max(leftVal, rightVal);
-        const trackLeft = document.getElementById('qgm-track-left');
-        const trackRight = document.getElementById('qgm-track-right');
-        trackLeft.classList.add('visible');
-        trackRight.classList.add('visible');
-
-        requestAnimationFrame(() => {
-          document.getElementById('qgm-bar-left').style.width = Math.max(10, (leftVal / maxVal) * 100) + '%';
-          document.getElementById('qgm-bar-right').style.width = Math.max(10, (rightVal / maxVal) * 100) + '%';
-        });
-
-        const vsBadge = document.getElementById('qgm-vs-badge');
-
-        if (isCorrect) {
-          qgmState.streak += 1;
-          qgmState.totalHits += 1;
-          if (qgmState.streak > qgmState.bestSessionStreak) {
-            qgmState.bestSessionStreak = qgmState.streak;
-          }
-          if (qgmState.streak > (qgmRecords[qgmState.mode] || 0)) {
-            qgmRecords[qgmState.mode] = qgmState.streak;
-            qgmSaveRecords();
-          }
-
-          qgmPlayCorrect(qgmState.streak);
-          vsBadge.classList.add('correct');
-          vsBadge.textContent = '✓';
-
-          if (side === 'left') {
-            leftCard.classList.add('winner-card');
-            rightCard.classList.add('neutral-dim');
-          } else {
-            rightCard.classList.add('winner-card');
-            leftCard.classList.add('neutral-dim');
-          }
-        } else {
-          qgmState.streak = 0;
-          qgmState.lives -= 1;
-
-          qgmPlayWrong();
-          vsBadge.classList.add('wrong');
-          vsBadge.textContent = '✕';
-
-          if (side === 'left') {
-            leftCard.classList.add('loser-card');
-            rightCard.classList.add('winner-card');
-          } else {
-            rightCard.classList.add('loser-card');
-            leftCard.classList.add('winner-card');
-          }
-        }
-
-        qgmUpdateHUD();
-
-        const biggerItem = actualBigger === 'right' ? qgmState.rightItem : qgmState.leftItem;
-        const factEl = document.getElementById('qgm-fact-text');
-        factEl.style.borderLeftColor = metric === 'agua' ? '#0284c7' : '#ea580c';
-        factEl.innerHTML = '<strong>' + (isCorrect ? '✅ Acertou!' : '❌ Ops!') + ' ' + biggerItem.name + ':</strong> ' + biggerItem.fact;
-
-        document.getElementById('qgm-hint-prompt').style.display = 'none';
-        document.getElementById('qgm-fact-container').classList.add('visible');
-
-        const nextBtnLabel = document.getElementById('qgm-next-btn-label');
-        if (qgmState.lives <= 0) {
-          nextBtnLabel.textContent = 'Ver Resultado ➔';
-          qgmStartAutoAdvance(2200, qgmEndGame);
-        } else {
-          nextBtnLabel.textContent = 'Próximo ➔';
-          qgmStartAutoAdvance(2800, qgmNextRound);
+      function mvPlayShuffle() {
+        for (let i = 0; i < 6; i++) {
+          setTimeout(() => {
+            beep(260 + i * 35, 'triangle', 0.055, 340 + i * 35);
+          }, i * 65);
         }
       }
 
-      function qgmAnimateNumber(el, start, end, duration, metric) {
-        const startTime = performance.now();
-        function step(now) {
-          const t = Math.min(1, (now - startTime) / duration);
-          const eased = 1 - Math.pow(1 - t, 3);
-          const current = start + (end - start) * eased;
-          el.textContent = qgmFormatMetricValue(current, metric);
-          if (t < 1) {
-            requestAnimationFrame(step);
-          } else {
-            el.textContent = qgmFormatMetricValue(end, metric);
-          }
-        }
-        requestAnimationFrame(step);
+      function mvPlayMatch(combo) {
+        const base = 523.25 + Math.min(combo, 8) * 35;
+        beep(base, 'triangle', 0.13, base * 1.25);
+        setTimeout(() => beep(base * 1.5, 'triangle', 0.18), 90);
       }
 
-      function qgmStartAutoAdvance(durationMs, callback) {
-        qgmClearTimers();
-        const start = performance.now();
-        const progressEl = document.getElementById('qgm-auto-progress');
-
-        function tick(now) {
-          const elapsed = now - start;
-          const pct = Math.min(100, (elapsed / durationMs) * 100);
-          if (progressEl) progressEl.style.width = pct + '%';
-          if (elapsed < durationMs) {
-            qgmState.autoProgressRaf = requestAnimationFrame(tick);
-          }
-        }
-        qgmState.autoProgressRaf = requestAnimationFrame(tick);
-
-        qgmState.autoNextTimer = setTimeout(() => {
-          callback();
-        }, durationMs);
+      function mvPlayMismatch() {
+        beep(220, 'sawtooth', 0.18, 150);
       }
 
-      function qgmNextRound() {
-        if (qgmState.lives <= 0) {
-          qgmEndGame();
-          return;
-        }
-        qgmClearTimers();
-
-        if (qgmState.mode === 'misto') {
-          qgmState.activeMetric = qgmState.activeMetric === 'agua' ? 'co2' : 'agua';
-        }
-
-        qgmState.leftItem = qgmState.rightItem;
-        qgmState.rightItem = qgmPickDistinctItem(qgmState.leftItem, qgmState.activeMetric);
-
-        qgmRenderRound();
-      }
-
-      function qgmEndGame() {
-        qgmClearTimers();
-        qgmPlayGameOver();
-
-        const isNewRecord = qgmState.bestSessionStreak > 0 && qgmState.bestSessionStreak >= (qgmRecords[qgmState.mode] || 0);
-        document.getElementById('qgm-final-best-streak').textContent = qgmState.bestSessionStreak;
-        document.getElementById('qgm-final-total-hits').textContent = qgmState.totalHits;
-        document.getElementById('qgm-new-record-pill').style.display = isNewRecord ? 'inline-block' : 'none';
-
-        const msgEl = document.getElementById('qgm-gameover-msg');
-        if (qgmState.bestSessionStreak >= 10) {
-          msgEl.textContent = 'Espetacular! Você domina o impacto ambiental dos produtos!';
-        } else if (qgmState.bestSessionStreak >= 5) {
-          msgEl.textContent = 'Muito bem! Você já identifica facilmente onde está o maior consumo!';
-        } else {
-          msgEl.textContent = 'Boa tentativa! Cada comparação revela dados surpreendentes sobre consumo consciente.';
-        }
-
-        document.getElementById('qgm-gameover-screen').classList.remove('hidden');
-      }
-
-      function qgmReturnToMenu() {
-        qgmClearTimers();
-        document.getElementById('qgm-gameover-screen').classList.add('hidden');
-        document.getElementById('qgm-start-screen').classList.remove('hidden');
-      }
-
-      function qgmUpdateHUD() {
-        document.getElementById('qgm-streak-display').textContent = qgmState.streak >= 2 ? '🔥 ' + qgmState.streak : qgmState.streak;
-        document.getElementById('qgm-record-display').textContent = qgmRecords[qgmState.mode] || 0;
-        document.getElementById('qgm-hud-mode-badge').textContent = QGM_MODES[qgmState.mode].badge;
-
-        const streakPill = document.getElementById('qgm-streak-pill');
-        streakPill.classList.toggle('hot-streak', qgmState.streak >= 3);
-
-        const hearts = document.querySelectorAll('#qgm-lives-box .qgm-heart');
-        hearts.forEach((h, idx) => {
-          h.classList.toggle('lost', idx >= qgmState.lives);
+      function mvPlayWin() {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((n, idx) => {
+          setTimeout(() => beep(n, 'triangle', 0.22), idx * 110);
         });
       }
 
-      document.querySelectorAll('.qgm-mode-btn').forEach(btn => {
-        btn.addEventListener('click', () => qgmSelectMode(btn.dataset.qgmMode, false));
+      function mvShuffleArray(list) {
+        const arr = [...list];
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      function mvFormatTime(totalSec) {
+        const mins = String(Math.floor(totalSec / 60)).padStart(2, '0');
+        const secs = String(totalSec % 60).padStart(2, '0');
+        return mins + ':' + secs;
+      }
+
+      function mvStopSession() {
+        mvState.sessionId += 1;
+        clearInterval(mvState.timerInterval);
+        mvState.timerInterval = null;
+      }
+
+      function mvSelectDifficulty(diffId, silent) {
+        if (!MV_DIFFICULTIES[diffId]) return;
+        mvState.difficulty = diffId;
+        document.querySelectorAll('.mv-diff-btn').forEach(btn => {
+          btn.classList.toggle('selected', btn.dataset.mvDiff === diffId);
+        });
+        document.getElementById('mv-hud-diff-badge').textContent = MV_DIFFICULTIES[diffId].badge;
+        if (!silent) beep(420, 'sine', 0.08, 580);
+      }
+
+      function mvStartGame() {
+        mvStopSession();
+        const currentSession = mvState.sessionId;
+
+        const diff = MV_DIFFICULTIES[mvState.difficulty];
+        const chosenItems = mvShuffleArray(MV_CARDS_POOL).slice(0, diff.pairsCount);
+        mvState.deck = mvShuffleArray([...chosenItems, ...chosenItems]);
+
+        mvState.flippedIndices = [];
+        mvState.matchedIds = new Set();
+        mvState.moves = 0;
+        mvState.combo = 0;
+        mvState.secondsElapsed = 0;
+        mvState.boardLocked = true;
+        mvState.peekUsed = false;
+        mvState.focusedIndex = 0;
+
+        const peekBtn = document.getElementById('mv-peek-btn');
+        peekBtn.disabled = false;
+        peekBtn.classList.add('peek-ready');
+
+        document.getElementById('mv-start-screen').classList.add('hidden');
+        document.getElementById('mv-victory-screen').classList.add('hidden');
+
+        mvRenderBoard();
+        mvUpdateHUD();
+        mvSetEcoTip('🔀 Embaralhando as cartas no tabuleiro...', false);
+
+        mvPlayShuffle();
+        mvAnimateShuffleBeforeFlip(() => {
+          if (mvState.sessionId !== currentSession || activeGameId !== 'game2') return;
+
+          mvState.deck = mvShuffleArray(mvState.deck);
+          mvRenderBoard();
+          mvSetEcoTip('👀 Memorize as posições! As cartas vão virar em instantes...', false);
+
+          const allCards = document.querySelectorAll('#mv-cards-grid .mv-memory-card');
+          allCards.forEach(c => c.classList.add('flipped'));
+
+          setTimeout(() => {
+            if (mvState.sessionId !== currentSession || activeGameId !== 'game2') return;
+            allCards.forEach(c => c.classList.remove('flipped'));
+            mvState.boardLocked = false;
+            mvSetEcoTip('🌿 Clique em duas cartas para encontrar os pares sustentáveis!', false);
+
+            mvState.timerInterval = setInterval(() => {
+              if (mvState.sessionId !== currentSession || activeGameId !== 'game2') return;
+              mvState.secondsElapsed += 1;
+              document.getElementById('mv-time-display').textContent = mvFormatTime(mvState.secondsElapsed);
+            }, 1000);
+          }, 1500);
+        });
+      }
+
+      function mvAnimateShuffleBeforeFlip(onComplete) {
+        const gridEl = document.getElementById('mv-cards-grid');
+        const cards = Array.from(gridEl.querySelectorAll('.mv-memory-card'));
+        const gridRect = gridEl.getBoundingClientRect();
+        const centerX = gridRect.left + gridRect.width / 2;
+        const centerY = gridRect.top + gridRect.height / 2;
+
+        cards.forEach((card, idx) => {
+          const rect = card.getBoundingClientRect();
+          const dx = centerX - (rect.left + rect.width / 2);
+          const dy = centerY - (rect.top + rect.height / 2);
+          const angle = (idx % 2 === 0 ? 1 : -1) * (4 + (idx % 5) * 2);
+          card.style.zIndex = String(10 + idx);
+          card.style.transform = 'translate(' + dx + 'px, ' + dy + 'px) rotate(' + angle + 'deg) scale(0.9)';
+        });
+
+        setTimeout(() => {
+          cards.forEach((card) => {
+            card.style.transform = 'translate(0px, 0px) rotate(0deg) scale(1)';
+          });
+        }, 430);
+
+        setTimeout(() => {
+          cards.forEach((card) => {
+            card.style.zIndex = '';
+            card.style.transform = '';
+          });
+          if (typeof onComplete === 'function') onComplete();
+        }, 880);
+      }
+
+      function mvRenderBoard() {
+        const gridEl = document.getElementById('mv-cards-grid');
+        const diff = MV_DIFFICULTIES[mvState.difficulty];
+        gridEl.className = 'mv-cards-grid ' + diff.gridClass;
+        gridEl.innerHTML = '';
+
+        mvState.deck.forEach((item, index) => {
+          const card = document.createElement('div');
+          card.className = 'mv-memory-card';
+          card.dataset.index = String(index);
+          card.setAttribute('role', 'button');
+          card.setAttribute('aria-label', 'Carta ' + (index + 1));
+
+          card.innerHTML =
+            '<div class="mv-card-inner">' +
+              '<div class="mv-card-face mv-card-back">' +
+                '<div class="mv-back-emblem">🌿</div>' +
+              '</div>' +
+              '<div class="mv-card-face mv-card-front">' +
+                '<span class="mv-card-category">' + item.category + '</span>' +
+                '<div class="mv-card-emoji">' + item.icon + '</div>' +
+                '<div class="mv-card-title">' + item.title + '</div>' +
+              '</div>' +
+            '</div>';
+
+          card.addEventListener('click', () => mvFlipCard(index));
+          gridEl.appendChild(card);
+        });
+      }
+
+      function mvFlipCard(index) {
+        if (mvState.boardLocked) return;
+        const item = mvState.deck[index];
+        if (!item) return;
+        if (mvState.matchedIds.has(item.id)) return;
+        if (mvState.flippedIndices.includes(index)) return;
+
+        beep(420, 'sine', 0.08, 580);
+
+        const cardEl = document.querySelector('#mv-cards-grid .mv-memory-card[data-index="' + index + '"]');
+        if (cardEl) cardEl.classList.add('flipped');
+
+        mvState.flippedIndices.push(index);
+        mvState.focusedIndex = index;
+
+        if (mvState.flippedIndices.length === 2) {
+          mvState.moves += 1;
+          mvUpdateHUD();
+          mvCheckMatch();
+        }
+      }
+
+      function mvCheckMatch() {
+        const currentSession = mvState.sessionId;
+        const [idxA, idxB] = mvState.flippedIndices;
+        const itemA = mvState.deck[idxA];
+        const itemB = mvState.deck[idxB];
+        const cardA = document.querySelector('#mv-cards-grid .mv-memory-card[data-index="' + idxA + '"]');
+        const cardB = document.querySelector('#mv-cards-grid .mv-memory-card[data-index="' + idxB + '"]');
+
+        if (itemA.id === itemB.id) {
+          mvState.matchedIds.add(itemA.id);
+          mvState.combo += 1;
+          mvState.flippedIndices = [];
+
+          mvPlayMatch(mvState.combo);
+          if (cardA) cardA.classList.add('matched');
+          if (cardB) cardB.classList.add('matched');
+
+          mvSetEcoTip('✨ <strong>' + itemA.title + ':</strong> ' + itemA.tip, true);
+          mvUpdateHUD();
+
+          const diff = MV_DIFFICULTIES[mvState.difficulty];
+          if (mvState.matchedIds.size === diff.pairsCount) {
+            setTimeout(() => {
+              if (mvState.sessionId === currentSession) mvHandleVictory();
+            }, 550);
+          }
+        } else {
+          mvState.boardLocked = true;
+          mvState.combo = 0;
+          mvUpdateHUD();
+
+          setTimeout(() => {
+            if (mvState.sessionId !== currentSession) return;
+            mvPlayMismatch();
+            if (cardA) cardA.classList.add('mismatch');
+            if (cardB) cardB.classList.add('mismatch');
+          }, 220);
+
+          setTimeout(() => {
+            if (mvState.sessionId !== currentSession) return;
+            if (cardA) cardA.classList.remove('flipped', 'mismatch');
+            if (cardB) cardB.classList.remove('flipped', 'mismatch');
+            mvState.flippedIndices = [];
+            mvState.boardLocked = false;
+          }, 820);
+        }
+      }
+
+      function mvUsePeek() {
+        if (mvState.peekUsed || mvState.boardLocked) return;
+        const currentSession = mvState.sessionId;
+        mvState.peekUsed = true;
+        mvState.boardLocked = true;
+
+        const peekBtn = document.getElementById('mv-peek-btn');
+        peekBtn.disabled = true;
+        peekBtn.classList.remove('peek-ready');
+
+        beep(420, 'sine', 0.08, 580);
+        mvSetEcoTip('👁️ Espiando as cartas por 1,2 segundo...', false);
+
+        const cards = document.querySelectorAll('#mv-cards-grid .mv-memory-card');
+        cards.forEach((cardEl, idx) => {
+          const item = mvState.deck[idx];
+          if (!mvState.matchedIds.has(item.id) && !mvState.flippedIndices.includes(idx)) {
+            cardEl.classList.add('flipped');
+          }
+        });
+
+        setTimeout(() => {
+          if (mvState.sessionId !== currentSession) return;
+          cards.forEach((cardEl, idx) => {
+            const item = mvState.deck[idx];
+            if (!mvState.matchedIds.has(item.id) && !mvState.flippedIndices.includes(idx)) {
+              cardEl.classList.remove('flipped');
+            }
+          });
+          mvState.boardLocked = false;
+          mvSetEcoTip('🌿 Continue combinando os pares sustentáveis!', false);
+        }, 1200);
+      }
+
+      function mvHandleVictory() {
+        clearInterval(mvState.timerInterval);
+        mvState.timerInterval = null;
+        mvPlayWin();
+
+        const diff = MV_DIFFICULTIES[mvState.difficulty];
+        const prevBest = mvBestMoves[mvState.difficulty];
+        let isNewRecord = false;
+
+        if (prevBest === null || mvState.moves < prevBest) {
+          mvBestMoves[mvState.difficulty] = mvState.moves;
+          mvSaveBestMoves();
+          isNewRecord = true;
+        }
+
+        let stars = '⭐⭐⭐';
+        if (mvState.moves > diff.idealMoves + 6) {
+          stars = '⭐☆☆';
+        } else if (mvState.moves > diff.idealMoves) {
+          stars = '⭐⭐☆';
+        }
+
+        document.getElementById('mv-victory-stars').textContent = stars;
+        document.getElementById('mv-final-moves').textContent = mvState.moves;
+        document.getElementById('mv-final-time').textContent = mvFormatTime(mvState.secondsElapsed);
+        document.getElementById('mv-final-record').textContent = mvBestMoves[mvState.difficulty] + ' jog.';
+        document.getElementById('mv-new-record-tag').style.display = isNewRecord ? 'inline-block' : 'none';
+
+        document.getElementById('mv-victory-screen').classList.remove('hidden');
+      }
+
+      function mvReturnToMenu() {
+        mvStopSession();
+        document.getElementById('mv-victory-screen').classList.add('hidden');
+        document.getElementById('mv-start-screen').classList.remove('hidden');
+      }
+
+      function mvUpdateHUD() {
+        const diff = MV_DIFFICULTIES[mvState.difficulty];
+        document.getElementById('mv-pairs-display').textContent = mvState.matchedIds.size + '/' + diff.pairsCount;
+        document.getElementById('mv-moves-display').textContent = mvState.moves;
+        document.getElementById('mv-time-display').textContent = mvFormatTime(mvState.secondsElapsed);
+        document.getElementById('mv-hud-diff-badge').textContent = diff.badge;
+
+        const comboEl = document.getElementById('mv-combo-pill');
+        if (mvState.combo >= 2) {
+          comboEl.textContent = 'Combo x' + mvState.combo + '!';
+          comboEl.classList.add('active');
+        } else {
+          comboEl.classList.remove('active');
+        }
+      }
+
+      function mvSetEcoTip(htmlStr, highlight) {
+        const box = document.getElementById('mv-eco-tip-box');
+        box.innerHTML = htmlStr;
+        box.classList.remove('highlight');
+        if (highlight) {
+          void box.offsetWidth;
+          box.classList.add('highlight');
+        }
+      }
+
+      function mvUpdateKeyboardFocus() {
+        document.querySelectorAll('#mv-cards-grid .mv-memory-card').forEach((c, idx) => {
+          c.classList.toggle('focused', idx === mvState.focusedIndex);
+        });
+      }
+
+      document.querySelectorAll('.mv-diff-btn').forEach(btn => {
+        btn.addEventListener('click', () => mvSelectDifficulty(btn.dataset.mvDiff, false));
       });
-      document.getElementById('qgm-card-left').addEventListener('click', () => qgmChooseSide('left'));
-      document.getElementById('qgm-card-right').addEventListener('click', () => qgmChooseSide('right'));
-      document.getElementById('qgm-next-btn').addEventListener('click', qgmNextRound);
-      document.getElementById('qgm-start-btn').addEventListener('click', qgmStartGame);
-      document.getElementById('qgm-restart-btn').addEventListener('click', qgmStartGame);
-      document.getElementById('qgm-change-mode-btn').addEventListener('click', qgmReturnToMenu);
-      document.getElementById('qgm-menu-btn').addEventListener('click', qgmReturnToMenu);
+      document.getElementById('mv-start-btn').addEventListener('click', mvStartGame);
+      document.getElementById('mv-play-again-btn').addEventListener('click', mvStartGame);
+      document.getElementById('mv-change-diff-btn').addEventListener('click', mvReturnToMenu);
+      document.getElementById('mv-restart-hud-btn').addEventListener('click', mvStartGame);
+      document.getElementById('mv-menu-hud-btn').addEventListener('click', mvReturnToMenu);
+      document.getElementById('mv-peek-btn').addEventListener('click', mvUsePeek);
 
-      document.getElementById('qgm-mute-btn').addEventListener('click', (e) => {
+      document.getElementById('mv-mute-btn').addEventListener('click', (e) => {
         gMuted = !gMuted;
         const icon = gMuted ? '🔇' : '🔊';
         e.currentTarget.textContent = icon;
@@ -4350,19 +4180,31 @@
             selectGameBin(CAT_KEYS[(CAT_KEYS.indexOf(selectedBin) + 1) % CAT_KEYS.length]);
           }
         } else if (activeGameId === 'game2') {
-          const startVisible = !document.getElementById('qgm-start-screen').classList.contains('hidden');
-          const overVisible = !document.getElementById('qgm-gameover-screen').classList.contains('hidden');
-          if (startVisible || overVisible) return;
+          const startVisible = !document.getElementById('mv-start-screen').classList.contains('hidden');
+          const victoryVisible = !document.getElementById('mv-victory-screen').classList.contains('hidden');
+          if (startVisible || victoryVisible || mvState.deck.length === 0) return;
 
-          if (!qgmState.revealed) {
-            if (e.code === 'ArrowLeft' || e.code === 'Digit1' || e.code === 'Numpad1' || e.code === 'KeyA') {
-              qgmChooseSide('left');
-            } else if (e.code === 'ArrowRight' || e.code === 'Digit2' || e.code === 'Numpad2' || e.code === 'KeyD') {
-              qgmChooseSide('right');
-            }
-          } else if (e.code === 'Space' || e.code === 'Enter') {
+          let cols = 4;
+          if (window.innerWidth > 520) {
+            cols = mvState.difficulty === 'dificil' ? 6 : (mvState.difficulty === 'medio' ? 5 : 4);
+          }
+          const total = mvState.deck.length;
+
+          if (e.code === 'ArrowRight') {
+            mvState.focusedIndex = (mvState.focusedIndex + 1) % total;
+            mvUpdateKeyboardFocus();
+          } else if (e.code === 'ArrowLeft') {
+            mvState.focusedIndex = (mvState.focusedIndex - 1 + total) % total;
+            mvUpdateKeyboardFocus();
+          } else if (e.code === 'ArrowDown') {
+            mvState.focusedIndex = (mvState.focusedIndex + cols) % total;
+            mvUpdateKeyboardFocus();
+          } else if (e.code === 'ArrowUp') {
+            mvState.focusedIndex = (mvState.focusedIndex - cols + total) % total;
+            mvUpdateKeyboardFocus();
+          } else if (e.code === 'Enter' || e.code === 'Space') {
             e.preventDefault();
-            qgmNextRound();
+            mvFlipCard(mvState.focusedIndex);
           }
         }
       });
